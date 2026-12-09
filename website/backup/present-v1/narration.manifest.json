@@ -1,0 +1,733 @@
+{
+ "voice": "Kokoro v1.0 (af_heart), generated locally",
+ "speed": 0.83,
+ "totals": {
+  "mainSlides": 17,
+  "narrationSeconds": 532.68,
+  "transitionSeconds": 25.6,
+  "totalSeconds": 558.28
+ },
+ "slides": [
+  {
+   "id": "title",
+   "appendix": false,
+   "audio": "/assets/audio/title.mp3",
+   "duration": 14.209,
+   "transition": 1.6,
+   "script": "A Portuguese bank sold term deposits by phone, one call at a time. We are Team B1-09, and our question is simple: can we tell the bank whom to call, before anyone dials?",
+   "words": 33,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 5.152,
+     "step": 0,
+     "text": "A Portuguese bank sold term deposits by phone, one call at a time."
+    },
+    {
+     "start": 5.602,
+     "end": 13.509,
+     "step": 1,
+     "text": "We are Team B1-09, and our question is simple: can we tell the bank whom to call, before anyone dials?"
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "appendix": false,
+   "audio": "/assets/audio/problem.mp3",
+   "duration": 27.932,
+   "transition": 1.6,
+   "script": "About nine in ten of those calls ended in a no. So most of the call centre's time went to people who were never going to subscribe. The person who cares is the campaign manager, who has a fixed number of agents and has to decide whom they call. So before each call, we predict whether the client will say yes, and we use that probability to rank the list. This is prediction, not causation.",
+   "words": 75,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 3.462,
+     "step": 0,
+     "text": "About nine in ten of those calls ended in a no."
+    },
+    {
+     "start": 3.912,
+     "end": 8.824,
+     "step": 1,
+     "text": "So most of the call centre's time went to people who were never going to subscribe."
+    },
+    {
+     "start": 9.274,
+     "end": 16.693,
+     "step": 2,
+     "text": "The person who cares is the campaign manager, who has a fixed number of agents and has to decide whom they call."
+    },
+    {
+     "start": 17.143,
+     "end": 27.232,
+     "step": 3,
+     "text": "So before each call, we predict whether the client will say yes, and we use that probability to rank the list. This is prediction, not causation."
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "appendix": false,
+   "audio": "/assets/audio/data.mp3",
+   "duration": 40.279,
+   "transition": 1.6,
+   "script": "Our data is the UCI Bank Marketing set, published by Moro, Cortez and Rita. It holds 41,188 calls from one Portuguese bank, between May 2008 and November 2010, and only 11% ended in a subscription. For each call we know the client, the current campaign, earlier campaigns, and five economic indicators that are identical for everyone called in the same period. Our most important cleaning decision was to drop call duration. You only know it after the call ends, so using it would be leakage.",
+   "words": 85,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 6.234,
+     "step": 0,
+     "text": "Our data is the UCI Bank Marketing set, published by Moro, Cortez and Rita."
+    },
+    {
+     "start": 6.684,
+     "end": 18.48,
+     "step": 1,
+     "text": "It holds 41,188 calls from one Portuguese bank, between May 2008 and November 2010, and only 11% ended in a subscription."
+    },
+    {
+     "start": 18.93,
+     "end": 30.418,
+     "step": 2,
+     "text": "For each call we know the client, the current campaign, earlier campaigns, and five economic indicators that are identical for everyone called in the same period."
+    },
+    {
+     "start": 30.868,
+     "end": 39.579,
+     "step": 3,
+     "text": "Our most important cleaning decision was to drop call duration. You only know it after the call ends, so using it would be leakage."
+    }
+   ]
+  },
+  {
+   "id": "groups",
+   "appendix": false,
+   "audio": "/assets/audio/groups.mp3",
+   "duration": 33.985,
+   "transition": 1.6,
+   "script": "Looking only at the training data, a few groups stand out. Clients who subscribed in an earlier campaign say yes 65% of the time, against 11% overall. Mobile calls beat landlines, and repeated calls do worse. But these groups are small. Only about 1,100 clients had subscribed before. And age is U-shaped. The youngest and the oldest subscribe most, which a straight line cannot capture. That is one reason we tried trees.",
+   "words": 72,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 3.904,
+     "step": 0,
+     "text": "Looking only at the training data, a few groups stand out."
+    },
+    {
+     "start": 4.354,
+     "end": 17.334,
+     "step": 1,
+     "text": "Clients who subscribed in an earlier campaign say yes 65% of the time, against 11% overall. Mobile calls beat landlines, and repeated calls do worse."
+    },
+    {
+     "start": 17.784,
+     "end": 23.219,
+     "step": 2,
+     "text": "But these groups are small. Only about 1,100 clients had subscribed before."
+    },
+    {
+     "start": 23.669,
+     "end": 33.285,
+     "step": 3,
+     "text": "And age is U-shaped. The youngest and the oldest subscribe most, which a straight line cannot capture. That is one reason we tried trees."
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "appendix": false,
+   "audio": "/assets/audio/calendar.mp3",
+   "duration": 31.22,
+   "transition": 1.6,
+   "script": "This is the chart that shaped the whole project. The file is in date order. For the first 24,000 rows, fewer than 8% of calls succeed. Then the financial crisis arrives. The Euribor interest rate collapses from about 5% to 1%, and the subscription rate climbs to roughly half. We cannot say why. But it means the economy columns will be strong predictors, and that comes back later as our biggest challenge.",
+   "words": 72,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 3.11,
+     "step": 0,
+     "text": "This is the chart that shaped the whole project."
+    },
+    {
+     "start": 3.56,
+     "end": 10.728,
+     "step": 1,
+     "text": "The file is in date order. For the first 24,000 rows, fewer than 8% of calls succeed."
+    },
+    {
+     "start": 11.178,
+     "end": 18.075,
+     "step": 2,
+     "text": "Then the financial crisis arrives. The Euribor interest rate collapses from about 5% to 1%,"
+    },
+    {
+     "start": 18.525,
+     "end": 21.352,
+     "step": 3,
+     "text": "and the subscription rate climbs to roughly half."
+    },
+    {
+     "start": 21.802,
+     "end": 30.52,
+     "step": 4,
+     "text": "We cannot say why. But it means the economy columns will be strong predictors, and that comes back later as our biggest challenge."
+    }
+   ]
+  },
+  {
+   "id": "pipeline",
+   "appendix": false,
+   "audio": "/assets/audio/pipeline.mp3",
+   "duration": 33.207,
+   "transition": 1.6,
+   "script": "We followed one workflow, from raw rows to a call decision. We clean with rules that learn nothing from the data, then hold out 20% as a test set. Everything that learns, the scaling, the encoding, the resampling, lives inside a single pipeline. So every cross-validation fold refits its own preprocessing, and nothing leaks. We compare seven models, tune them, choose a threshold from call costs, and only then open the test set. Once.",
+   "words": 74,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 4.242,
+     "step": 0,
+     "text": "We followed one workflow, from raw rows to a call decision."
+    },
+    {
+     "start": 4.692,
+     "end": 10.76,
+     "step": 1,
+     "text": "We clean with rules that learn nothing from the data, then hold out 20% as a test set."
+    },
+    {
+     "start": 11.21,
+     "end": 24.211,
+     "step": 2,
+     "text": "Everything that learns, the scaling, the encoding, the resampling, lives inside a single pipeline. So every cross-validation fold refits its own preprocessing, and nothing leaks."
+    },
+    {
+     "start": 24.661,
+     "end": 32.507,
+     "step": 3,
+     "text": "We compare seven models, tune them, choose a threshold from call costs, and only then open the test set. Once."
+    }
+   ]
+  },
+  {
+   "id": "metric",
+   "appendix": false,
+   "audio": "/assets/audio/metric.mp3",
+   "duration": 32.068,
+   "transition": 1.6,
+   "script": "Before comparing models, we had to choose the right yardstick. Predicting no for everyone is already 88.7% accurate, and it finds nobody. Logistic regression only reaches 90%. The bank ranks clients and calls from the top, so we score the ranking, with ROC AUC. The numbers to beat are 0.5 for a random ranking, and 0.791 for default logistic regression.",
+   "words": 60,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 4.089,
+     "step": 0,
+     "text": "Before comparing models, we had to choose the right yardstick."
+    },
+    {
+     "start": 4.539,
+     "end": 11.329,
+     "step": 1,
+     "text": "Predicting no for everyone is already 88.7% accurate, and it finds nobody."
+    },
+    {
+     "start": 11.779,
+     "end": 14.765,
+     "step": 2,
+     "text": "Logistic regression only reaches 90%."
+    },
+    {
+     "start": 15.215,
+     "end": 31.368,
+     "step": 3,
+     "text": "The bank ranks clients and calls from the top, so we score the ranking, with ROC AUC. The numbers to beat are 0.5 for a random ranking, and 0.791 for default logistic regression."
+    }
+   ]
+  },
+  {
+   "id": "models",
+   "appendix": false,
+   "audio": "/assets/audio/models.mp3",
+   "duration": 34.702,
+   "transition": 1.6,
+   "script": "With default settings, the decision tree and k-nearest neighbours overfit badly. After tuning, with a depth limit for the tree and about 600 neighbours for kNN, they catch up, and five very different models finish within two hundredths of each other. Gradient boosting is highest, at 0.805. But its lead over the random forest is smaller than the fold-to-fold noise. Naive Bayes, the support vector machines and a voting ensemble did not beat it.",
+   "words": 74,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 5.662,
+     "step": 0,
+     "text": "With default settings, the decision tree and k-nearest neighbours overfit badly."
+    },
+    {
+     "start": 6.112,
+     "end": 17.739,
+     "step": 1,
+     "text": "After tuning, with a depth limit for the tree and about 600 neighbours for kNN, they catch up, and five very different models finish within two hundredths of each other."
+    },
+    {
+     "start": 18.189,
+     "end": 27.957,
+     "step": 2,
+     "text": "Gradient boosting is highest, at 0.805. But its lead over the random forest is smaller than the fold-to-fold noise."
+    },
+    {
+     "start": 28.407,
+     "end": 34.002,
+     "step": 3,
+     "text": "Naive Bayes, the support vector machines and a voting ensemble did not beat it."
+    }
+   ]
+  },
+  {
+   "id": "nohelp",
+   "appendix": false,
+   "audio": "/assets/audio/nohelp.mp3",
+   "duration": 32.633,
+   "transition": 1.6,
+   "script": "Just as useful is what did not help. Class weights, undersampling and SMOTE all leave the AUC at about 0.79. They trade precision for recall, which is really a threshold decision. Fifteen selected features do as well as all 62. Imputing the unknown values made kNN worse, because unknown is informative. And the kernel SVM was slower and less accurate. So we kept the simple pipeline.",
+   "words": 66,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 2.772,
+     "step": 0,
+     "text": "Just as useful is what did not help."
+    },
+    {
+     "start": 3.222,
+     "end": 14.8,
+     "step": 1,
+     "text": "Class weights, undersampling and SMOTE all leave the AUC at about 0.79. They trade precision for recall, which is really a threshold decision."
+    },
+    {
+     "start": 15.25,
+     "end": 19.358,
+     "step": 2,
+     "text": "Fifteen selected features do as well as all 62."
+    },
+    {
+     "start": 19.808,
+     "end": 25.73,
+     "step": 3,
+     "text": "Imputing the unknown values made kNN worse, because unknown is informative."
+    },
+    {
+     "start": 26.18,
+     "end": 31.933,
+     "step": 4,
+     "text": "And the kernel SVM was slower and less accurate. So we kept the simple pipeline."
+    }
+   ]
+  },
+  {
+   "id": "threshold",
+   "appendix": false,
+   "audio": "/assets/audio/threshold.mp3",
+   "duration": 37.759,
+   "transition": 1.6,
+   "script": "A ranking is not yet a decision. We need a cut-off. We do not have the bank's figures, so we assume a subscription is worth ten calls. That means it pays to call anyone whose probability is above one in ten. Tuning the threshold by cross-validation gives 0.09, so the two agree. Profit per client more than doubles compared with the default threshold of one half. And anywhere from 0.08 to 0.20 is within 5% of the best, so the exact value is not critical.",
+   "words": 85,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 3.781,
+     "step": 0,
+     "text": "A ranking is not yet a decision. We need a cut-off."
+    },
+    {
+     "start": 4.231,
+     "end": 14.966,
+     "step": 1,
+     "text": "We do not have the bank's figures, so we assume a subscription is worth ten calls. That means it pays to call anyone whose probability is above one in ten."
+    },
+    {
+     "start": 15.416,
+     "end": 21.566,
+     "step": 2,
+     "text": "Tuning the threshold by cross-validation gives 0.09, so the two agree."
+    },
+    {
+     "start": 22.016,
+     "end": 27.225,
+     "step": 3,
+     "text": "Profit per client more than doubles compared with the default threshold of one half."
+    },
+    {
+     "start": 27.675,
+     "end": 37.059,
+     "step": 4,
+     "text": "And anywhere from 0.08 to 0.20 is within 5% of the best, so the exact value is not critical."
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "appendix": false,
+   "audio": "/assets/audio/test.mp3",
+   "duration": 31.754,
+   "transition": 1.6,
+   "script": "Only now, with the model and the threshold fixed, do we open the test set. The test AUC is 0.802. Cross-validation promised 0.805, so it was honest, and a training score of 0.84 says overfitting is mild. We also bootstrapped twenty refits. Gradient boosting beats logistic regression every time, but by less than one AUC point. Remember that gap.",
+   "words": 59,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 4.951,
+     "step": 0,
+     "text": "Only now, with the model and the threshold fixed, do we open the test set."
+    },
+    {
+     "start": 5.401,
+     "end": 19.302,
+     "step": 1,
+     "text": "The test AUC is 0.802. Cross-validation promised 0.805, so it was honest, and a training score of 0.84 says overfitting is mild."
+    },
+    {
+     "start": 19.752,
+     "end": 31.054,
+     "step": 2,
+     "text": "We also bootstrapped twenty refits. Gradient boosting beats logistic regression every time, but by less than one AUC point. Remember that gap."
+    }
+   ]
+  },
+  {
+   "id": "replay",
+   "appendix": false,
+   "audio": "/assets/audio/replay.mp3",
+   "duration": 40.73,
+   "transition": 1.6,
+   "script": "So what would this have meant for the bank? We replay the test clients as a campaign. The bank called all 8,236 and got 928 subscriptions. Our model would call 1,942 and keep 624 of them. The hit rate rises from 11% to 32%, and about 440 hours on the phone are saved. The honest cost is 304 subscribers missed. And this is not just from calling fewer people. The same number of random calls reaches only 218.",
+   "words": 78,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 5.152,
+     "step": 0,
+     "text": "So what would this have meant for the bank? We replay the test clients as a campaign."
+    },
+    {
+     "start": 5.602,
+     "end": 12.873,
+     "step": 1,
+     "text": "The bank called all 8,236 and got 928 subscriptions."
+    },
+    {
+     "start": 13.323,
+     "end": 27.48,
+     "step": 2,
+     "text": "Our model would call 1,942 and keep 624 of them. The hit rate rises from 11% to 32%, and about 440 hours on the phone are saved."
+    },
+    {
+     "start": 27.93,
+     "end": 31.673,
+     "step": 3,
+     "text": "The honest cost is 304 subscribers missed."
+    },
+    {
+     "start": 32.123,
+     "end": 40.03,
+     "step": 4,
+     "text": "And this is not just from calling fewer people. The same number of random calls reaches only 218."
+    }
+   ]
+  },
+  {
+   "id": "worth",
+   "appendix": false,
+   "audio": "/assets/audio/worth.mp3",
+   "duration": 32.07,
+   "transition": 1.6,
+   "script": "Reading the ranking directly, the top 10% of scores holds about 45% of all subscribers. But the payoff depends on what a subscription is worth, which we had to assume. If it is worth three to five calls, calling everyone loses money, and the model is the only profitable plan. At ten, the model earns about four times as much. At forty, it tells you to call everyone. So the model matters most when calls are expensive.",
+   "words": 77,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 7.602,
+     "step": 0,
+     "text": "Reading the ranking directly, the top 10% of scores holds about 45% of all subscribers."
+    },
+    {
+     "start": 8.052,
+     "end": 12.788,
+     "step": 1,
+     "text": "But the payoff depends on what a subscription is worth, which we had to assume."
+    },
+    {
+     "start": 13.238,
+     "end": 20.742,
+     "step": 2,
+     "text": "If it is worth three to five calls, calling everyone loses money, and the model is the only profitable plan."
+    },
+    {
+     "start": 21.192,
+     "end": 27.521,
+     "step": 3,
+     "text": "At ten, the model earns about four times as much. At forty, it tells you to call everyone."
+    },
+    {
+     "start": 27.971,
+     "end": 31.37,
+     "step": 4,
+     "text": "So the model matters most when calls are expensive."
+    }
+   ]
+  },
+  {
+   "id": "importance",
+   "appendix": false,
+   "audio": "/assets/audio/importance.mp3",
+   "duration": 32.248,
+   "transition": 1.6,
+   "script": "Now, our biggest challenge. We shuffled each column in the test set and measured how far the AUC drops. The columns that matter most are about the economy and the calendar. The model mostly reads which period a call was made in. Those values are the same for everyone called that week, so they cannot choose between two clients on today's list. Age, job and education add almost nothing. Which made us ask: does this model survive into the future?",
+   "words": 80,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 1.918,
+     "step": 0,
+     "text": "Now, our biggest challenge."
+    },
+    {
+     "start": 2.368,
+     "end": 7.531,
+     "step": 1,
+     "text": "We shuffled each column in the test set and measured how far the AUC drops."
+    },
+    {
+     "start": 7.981,
+     "end": 16.215,
+     "step": 2,
+     "text": "The columns that matter most are about the economy and the calendar. The model mostly reads which period a call was made in."
+    },
+    {
+     "start": 16.665,
+     "end": 23.712,
+     "step": 3,
+     "text": "Those values are the same for everyone called that week, so they cannot choose between two clients on today's list."
+    },
+    {
+     "start": 24.162,
+     "end": 31.548,
+     "step": 4,
+     "text": "Age, job and education add almost nothing. Which made us ask: does this model survive into the future?"
+    }
+   ]
+  },
+  {
+   "id": "time",
+   "appendix": false,
+   "audio": "/assets/audio/time.mp3",
+   "duration": 38.716,
+   "transition": 1.6,
+   "script": "So we split by date instead of at random. Train on the first 80% of calls, and score the last 20%. Gradient boosting collapses from 0.805 to 0.63. Logistic regression only drops to 0.75. The winner becomes the loser. In the later period, interest rates are lower than anything in the training rows, and trees cannot extrapolate beyond what they have seen. Dropping the economy columns did not rescue it either. We could measure this problem, but we could not fix it.",
+   "words": 82,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 7.679,
+     "step": 0,
+     "text": "So we split by date instead of at random. Train on the first 80% of calls, and score the last 20%."
+    },
+    {
+     "start": 8.129,
+     "end": 21.002,
+     "step": 1,
+     "text": "Gradient boosting collapses from 0.805 to 0.63. Logistic regression only drops to 0.75. The winner becomes the loser."
+    },
+    {
+     "start": 21.452,
+     "end": 30.481,
+     "step": 2,
+     "text": "In the later period, interest rates are lower than anything in the training rows, and trees cannot extrapolate beyond what they have seen."
+    },
+    {
+     "start": 30.931,
+     "end": 38.016,
+     "step": 3,
+     "text": "Dropping the economy columns did not rescue it either. We could measure this problem, but we could not fix it."
+    }
+   ]
+  },
+  {
+   "id": "advice",
+   "appendix": false,
+   "audio": "/assets/audio/advice.mp3",
+   "duration": 29.037,
+   "transition": 1.6,
+   "script": "So what can the bank put into practice? One: use the score to order the call list, and call from the top. Two: start with logistic regression. It gives up less than one AUC point today, it held up better on later calls, and it is easier to explain. Three: retrain often, and watch the hit rate. And our limits: one bank, one crisis, assumed costs, and prediction rather than causation.",
+   "words": 71,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 2.438,
+     "step": 0,
+     "text": "So what can the bank put into practice?"
+    },
+    {
+     "start": 2.888,
+     "end": 6.891,
+     "step": 1,
+     "text": "One: use the score to order the call list, and call from the top."
+    },
+    {
+     "start": 7.341,
+     "end": 18.257,
+     "step": 2,
+     "text": "Two: start with logistic regression. It gives up less than one AUC point today, it held up better on later calls, and it is easier to explain."
+    },
+    {
+     "start": 18.707,
+     "end": 21.701,
+     "step": 3,
+     "text": "Three: retrain often, and watch the hit rate."
+    },
+    {
+     "start": 22.151,
+     "end": 28.337,
+     "step": 4,
+     "text": "And our limits: one bank, one crisis, assumed costs, and prediction rather than causation."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "appendix": false,
+   "audio": "/assets/audio/close.mp3",
+   "duration": 10.132,
+   "transition": 1.6,
+   "script": "Call fewer people. Reach most of the yeses. And check the calendar before trusting the model. Thank you. We are happy to take your questions.",
+   "words": 25,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 6.302,
+     "step": 0,
+     "text": "Call fewer people. Reach most of the yeses. And check the calendar before trusting the model."
+    },
+    {
+     "start": 6.752,
+     "end": 9.432,
+     "step": 1,
+     "text": "Thank you. We are happy to take your questions."
+    }
+   ]
+  },
+  {
+   "id": "a-methods",
+   "appendix": true,
+   "audio": "/assets/audio/a-methods.mp3",
+   "duration": 8.681,
+   "transition": 1.6,
+   "script": "This backup slide lists the methods from class we applied and where, and the ones we left out, with the reason for each.",
+   "words": 23,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 7.981,
+     "step": 0,
+     "text": "This backup slide lists the methods from class we applied and where, and the ones we left out, with the reason for each."
+    }
+   ]
+  },
+  {
+   "id": "a-confusion",
+   "appendix": true,
+   "audio": "/assets/audio/a-confusion.mp3",
+   "duration": 25.974,
+   "transition": 1.6,
+   "script": "Here are the two confusion matrices on the test set. At a threshold of one half, the model flags 372 clients and finds 231 subscribers. At 0.09, it flags 1,942 and finds 624, accepting more wasted calls to reach far more subscribers.",
+   "words": 42,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 12.979,
+     "step": 0,
+     "text": "Here are the two confusion matrices on the test set. At a threshold of one half, the model flags 372 clients and finds 231 subscribers."
+    },
+    {
+     "start": 13.429,
+     "end": 25.274,
+     "step": 0,
+     "text": "At 0.09, it flags 1,942 and finds 624, accepting more wasted calls to reach far more subscribers."
+    }
+   ]
+  },
+  {
+   "id": "a-settings",
+   "appendix": true,
+   "audio": "/assets/audio/a-settings.mp3",
+   "duration": 11.995,
+   "transition": 1.6,
+   "script": "These are the tuned settings for each model, chosen by five-fold cross-validation on the training set. No chosen value sits on the edge of its search range.",
+   "words": 27,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 11.295,
+     "step": 0,
+     "text": "These are the tuned settings for each model, chosen by five-fold cross-validation on the training set. No chosen value sits on the edge of its search range."
+    }
+   ]
+  },
+  {
+   "id": "a-ecb",
+   "appendix": true,
+   "audio": "/assets/audio/a-ecb.mp3",
+   "duration": 27.266,
+   "transition": 1.6,
+   "script": "For real context, the European Central Bank reports what Portuguese banks paid on new one-year deposits. In May 2008 it was 4.19%, below the Euribor. By November 2010 it was 2.45%, above it. So the value of a subscription moved during the campaign, and one fixed value is a simplification.",
+   "words": 50,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 13.734,
+     "step": 0,
+     "text": "For real context, the European Central Bank reports what Portuguese banks paid on new one-year deposits. In May 2008 it was 4.19%, below the Euribor."
+    },
+    {
+     "start": 14.184,
+     "end": 26.566,
+     "step": 0,
+     "text": "By November 2010 it was 2.45%, above it. So the value of a subscription moved during the campaign, and one fixed value is a simplification."
+    }
+   ]
+  },
+  {
+   "id": "a-questions",
+   "appendix": true,
+   "audio": "/assets/audio/a-questions.mp3",
+   "duration": 11.469,
+   "transition": 1.6,
+   "script": "This slide holds short answers to the questions we expect, starting with why we dropped call duration, and why we did not judge the models on accuracy.",
+   "words": 27,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 10.769,
+     "step": 0,
+     "text": "This slide holds short answers to the questions we expect, starting with why we dropped call duration, and why we did not judge the models on accuracy."
+    }
+   ]
+  },
+  {
+   "id": "a-sources",
+   "appendix": true,
+   "audio": "/assets/audio/a-sources.mp3",
+   "duration": 10.881,
+   "transition": 1.6,
+   "script": "Finally, our sources: the original paper and dataset, the European Central Bank series, and the course labs our code is adapted from.",
+   "words": 22,
+   "cues": [
+    {
+     "start": 0.3,
+     "end": 10.181,
+     "step": 0,
+     "text": "Finally, our sources: the original paper and dataset, the European Central Bank series, and the course labs our code is adapted from."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+.credits { padding: var(--s-8) 0 0; max-width: 60rem; }
+.credits h1 { font-size: clamp(3rem, 7vw, 5.5rem); margin-bottom: var(--s-6); }
+.credits h2 { font-size: var(--t-xl); margin: var(--s-7) 0 var(--s-4); }
+.credits p, .credits li { max-width: 72ch; }
+.credits ul { padding-left: 1.1em; display: grid; gap: 0.5rem; }
+.credits a { overflow-wrap: anywhere; }
+.credits table { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+.credits th, .credits td { text-align: left; vertical-align: top; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--line); }
+.credits th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+@media (max-width: 700px) { .credits table, .credits tbody, .credits tr, .credits td { display: block; } .credits thead { display: none; } .credits td { border: 0; padding: 0.1rem 0; } .credits tr { border-bottom: 1px solid var(--line); padding: 0.7rem 0; } }

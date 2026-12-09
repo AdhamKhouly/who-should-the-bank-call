@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+scikit-learn>=1.5
+imbalanced-learn
+joblib
+jupyterlab

@@ -1,0 +1,201 @@
+{
+  "voice": "af_heart",
+  "speed": 0.83,
+  "transitionSeconds": 1.6,
+  "note": "text = caption shown on screen. say = pronunciation-friendly version sent to the speech engine (optional). step = the build this sentence reveals on the slide.",
+  "slides": [
+    {
+      "id": "title", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "A Portuguese bank sold term deposits by phone, one call at a time." },
+        { "step": 1, "text": "We are Team B1-09, and our question is simple: can we tell the bank whom to call, before anyone dials?", "say": "We are team B one, oh nine, and our question is simple: can we tell the bank whom to call, before anyone dials?" }
+      ]
+    },
+    {
+      "id": "problem", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "About nine in ten of those calls ended in a no." },
+        { "step": 1, "text": "So most of the call centre's time went to people who were never going to subscribe." },
+        { "step": 2, "text": "The person who cares is the campaign manager, who has a fixed number of agents and has to decide whom they call." },
+        { "step": 3, "text": "So before each call, we predict whether the client will say yes, and we use that probability to rank the list. This is prediction, not causation." }
+      ]
+    },
+    {
+      "id": "data", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "Our data is the UCI Bank Marketing set, published by Moro, Cortez and Rita.", "say": "Our data is the U C I Bank Marketing set, published by Moro, Cortez and Rita." },
+        { "step": 1, "text": "It holds 41,188 calls from one Portuguese bank, between May 2008 and November 2010, and only 11% ended in a subscription.", "say": "It holds about forty-one thousand calls from one Portuguese bank, between May two thousand eight and November twenty ten, and only eleven percent ended in a subscription." },
+        { "step": 2, "text": "For each call we know the client, the current campaign, earlier campaigns, and five economic indicators that are identical for everyone called in the same period." },
+        { "step": 3, "text": "Our most important cleaning decision was to drop call duration. You only know it after the call ends, so using it would be leakage." }
+      ]
+    },
+    {
+      "id": "groups", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "Looking only at the training data, a few groups stand out." },
+        { "step": 1, "text": "Clients who subscribed in an earlier campaign say yes 65% of the time, against 11% overall. Mobile calls beat landlines, and repeated calls do worse.", "say": "Clients who subscribed in an earlier campaign say yes sixty-five percent of the time, against eleven percent overall. Mobile calls beat landlines, and repeated calls do worse." },
+        { "step": 2, "text": "But these groups are small. Only about 1,100 clients had subscribed before.", "say": "But these groups are small. Only about eleven hundred clients had subscribed before." },
+        { "step": 3, "text": "And age is U-shaped. The youngest and the oldest subscribe most, which a straight line cannot capture. That is one reason we tried trees.", "say": "And age is U shaped. The youngest and the oldest subscribe most, which a straight line cannot capture. That is one reason we tried trees." }
+      ]
+    },
+    {
+      "id": "calendar", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "This is the chart that shaped the whole project." },
+        { "step": 1, "text": "The file is in date order. For the first 24,000 rows, fewer than 8% of calls succeed.", "say": "The file is in date order. For the first twenty-four thousand rows, fewer than eight percent of calls succeed." },
+        { "step": 2, "text": "Then the financial crisis arrives. The Euribor interest rate collapses from about 5% to 1%,", "say": "Then the financial crisis arrives. The Euribor interest rate collapses from about five percent to one," },
+        { "step": 3, "text": "and the subscription rate climbs to roughly half." },
+        { "step": 4, "text": "We cannot say why. But it means the economy columns will be strong predictors, and that comes back later as our biggest challenge." }
+      ]
+    },
+    {
+      "id": "pipeline", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "We followed one workflow, from raw rows to a call decision." },
+        { "step": 1, "text": "We clean with rules that learn nothing from the data, then hold out 20% as a test set.", "say": "We clean with rules that learn nothing from the data, then hold out twenty percent as a test set." },
+        { "step": 2, "text": "Everything that learns, the scaling, the encoding, the resampling, lives inside a single pipeline. So every cross-validation fold refits its own preprocessing, and nothing leaks." },
+        { "step": 3, "text": "We compare seven models, tune them, choose a threshold from call costs, and only then open the test set. Once." }
+      ]
+    },
+    {
+      "id": "metric", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "Before comparing models, we had to choose the right yardstick." },
+        { "step": 1, "text": "Predicting no for everyone is already 88.7% accurate, and it finds nobody.", "say": "Predicting no for everyone is already eighty-eight point seven percent accurate, and it finds nobody." },
+        { "step": 2, "text": "Logistic regression only reaches 90%.", "say": "Logistic regression only reaches ninety." },
+        { "step": 3, "text": "The bank ranks clients and calls from the top, so we score the ranking, with ROC AUC. The numbers to beat are 0.5 for a random ranking, and 0.791 for default logistic regression.", "say": "The bank ranks clients and calls from the top, so we score the ranking, with R-O-C, A-U-C. The numbers to beat are zero point five for a random ranking, and zero point seven nine one for default logistic regression." }
+      ]
+    },
+    {
+      "id": "models", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "With default settings, the decision tree and k-nearest neighbours overfit badly.", "say": "With default settings, the decision tree and K nearest neighbours overfit badly." },
+        { "step": 1, "text": "After tuning, with a depth limit for the tree and about 600 neighbours for kNN, they catch up, and five very different models finish within two hundredths of each other.", "say": "After tuning, with a depth limit for the tree, and about six hundred neighbours for K N N, they catch up, and five very different models finish within two hundredths of each other." },
+        { "step": 2, "text": "Gradient boosting is highest, at 0.805. But its lead over the random forest is smaller than the fold-to-fold noise.", "say": "Gradient boosting is highest, at zero point eight oh five. But its lead over the random forest is smaller than the fold to fold noise." },
+        { "step": 3, "text": "Naive Bayes, the support vector machines and a voting ensemble did not beat it." }
+      ]
+    },
+    {
+      "id": "nohelp", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "Just as useful is what did not help." },
+        { "step": 1, "text": "Class weights, undersampling and SMOTE all leave the AUC at about 0.79. They trade precision for recall, which is really a threshold decision.", "say": "Class weights, undersampling and smote all leave the A-U-C at about zero point seven nine. They trade precision for recall, which is really a threshold decision." },
+        { "step": 2, "text": "Fifteen selected features do as well as all 62.", "say": "Fifteen selected features do as well as all sixty-two." },
+        { "step": 3, "text": "Imputing the unknown values made kNN worse, because unknown is informative.", "say": "Imputing the unknown values made K N N worse, because unknown is informative." },
+        { "step": 4, "text": "And the kernel SVM was slower and less accurate. So we kept the simple pipeline.", "say": "And the kernel S V M was slower and less accurate. So we kept the simple pipeline." }
+      ]
+    },
+    {
+      "id": "threshold", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "A ranking is not yet a decision. We need a cut-off." },
+        { "step": 1, "text": "We do not have the bank's figures, so we assume a subscription is worth ten calls. That means it pays to call anyone whose probability is above one in ten." },
+        { "step": 2, "text": "Tuning the threshold by cross-validation gives 0.09, so the two agree.", "say": "Tuning the threshold by cross-validation gives zero point zero nine, so the two agree." },
+        { "step": 3, "text": "Profit per client more than doubles compared with the default threshold of one half." },
+        { "step": 4, "text": "And anywhere from 0.08 to 0.20 is within 5% of the best, so the exact value is not critical.", "say": "And anywhere from zero point zero eight to zero point two is within five percent of the best, so the exact value is not critical." }
+      ]
+    },
+    {
+      "id": "test", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "Only now, with the model and the threshold fixed, do we open the test set." },
+        { "step": 1, "text": "The test AUC is 0.802. Cross-validation promised 0.805, so it was honest, and a training score of 0.84 says overfitting is mild.", "say": "The test A-U-C is zero point eight oh two. Cross-validation promised zero point eight oh five, so it was honest, and a training score of zero point eight four says overfitting is mild." },
+        { "step": 2, "text": "We also bootstrapped twenty refits. Gradient boosting beats logistic regression every time, but by less than one AUC point. Remember that gap.", "say": "We also bootstrapped twenty refits. Gradient boosting beats logistic regression every time, but by less than one A-U-C point. Remember that gap." }
+      ]
+    },
+    {
+      "id": "replay", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "So what would this have meant for the bank? We replay the test clients as a campaign." },
+        { "step": 1, "text": "The bank called all 8,236 and got 928 subscriptions.", "say": "The bank called all eight thousand, two hundred and thirty-six, and got nine hundred and twenty-eight subscriptions." },
+        { "step": 2, "text": "Our model would call 1,942 and keep 624 of them. The hit rate rises from 11% to 32%, and about 440 hours on the phone are saved.", "say": "Our model would call nineteen hundred and forty-two, and keep six hundred and twenty-four of them. The hit rate rises from eleven percent to thirty-two, and about four hundred and forty hours on the phone are saved." },
+        { "step": 3, "text": "The honest cost is 304 subscribers missed.", "say": "The honest cost is three hundred and four subscribers missed." },
+        { "step": 4, "text": "And this is not just from calling fewer people. The same number of random calls reaches only 218.", "say": "And this is not just from calling fewer people. The same number of random calls reaches only two hundred and eighteen." }
+      ]
+    },
+    {
+      "id": "worth", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "Reading the ranking directly, the top 10% of scores holds about 45% of all subscribers.", "say": "Reading the ranking directly, the top ten percent of scores holds about forty-five percent of all subscribers." },
+        { "step": 1, "text": "But the payoff depends on what a subscription is worth, which we had to assume." },
+        { "step": 2, "text": "If it is worth three to five calls, calling everyone loses money, and the model is the only profitable plan." },
+        { "step": 3, "text": "At ten, the model earns about four times as much. At forty, it tells you to call everyone." },
+        { "step": 4, "text": "So the model matters most when calls are expensive." }
+      ]
+    },
+    {
+      "id": "importance", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "Now, our biggest challenge." },
+        { "step": 1, "text": "We shuffled each column in the test set and measured how far the AUC drops.", "say": "We shuffled each column in the test set and measured how far the A-U-C drops." },
+        { "step": 2, "text": "The columns that matter most are about the economy and the calendar. The model mostly reads which period a call was made in." },
+        { "step": 3, "text": "Those values are the same for everyone called that week, so they cannot choose between two clients on today's list." },
+        { "step": 4, "text": "Age, job and education add almost nothing. Which made us ask: does this model survive into the future?" }
+      ]
+    },
+    {
+      "id": "time", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "So we split by date instead of at random. Train on the first 80% of calls, and score the last 20%.", "say": "So we split by date instead of at random. Train on the first eighty percent of calls, and score the last twenty." },
+        { "step": 1, "text": "Gradient boosting collapses from 0.805 to 0.63. Logistic regression only drops to 0.75. The winner becomes the loser.", "say": "Gradient boosting collapses from zero point eight oh five to zero point six three. Logistic regression only drops to zero point seven five. The winner becomes the loser." },
+        { "step": 2, "text": "In the later period, interest rates are lower than anything in the training rows, and trees cannot extrapolate beyond what they have seen." },
+        { "step": 3, "text": "Dropping the economy columns did not rescue it either. We could measure this problem, but we could not fix it." }
+      ]
+    },
+    {
+      "id": "advice", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "So what can the bank put into practice?" },
+        { "step": 1, "text": "One: use the score to order the call list, and call from the top." },
+        { "step": 2, "text": "Two: start with logistic regression. It gives up less than one AUC point today, it held up better on later calls, and it is easier to explain.", "say": "Two: start with logistic regression. It gives up less than one A-U-C point today, it held up better on later calls, and it is easier to explain." },
+        { "step": 3, "text": "Three: retrain often, and watch the hit rate." },
+        { "step": 4, "text": "And our limits: one bank, one crisis, assumed costs, and prediction rather than causation." }
+      ]
+    },
+    {
+      "id": "close", "appendix": false,
+      "sentences": [
+        { "step": 0, "text": "Call fewer people. Reach most of the yeses. And check the calendar before trusting the model." },
+        { "step": 1, "text": "Thank you. We are happy to take your questions." }
+      ]
+    },
+    {
+      "id": "a-methods", "appendix": true,
+      "sentences": [
+        { "step": 0, "text": "This backup slide lists the methods from class we applied and where, and the ones we left out, with the reason for each." }
+      ]
+    },
+    {
+      "id": "a-confusion", "appendix": true,
+      "sentences": [
+        { "step": 0, "text": "Here are the two confusion matrices on the test set. At a threshold of one half, the model flags 372 clients and finds 231 subscribers.", "say": "Here are the two confusion matrices on the test set. At a threshold of one half, the model flags three hundred and seventy-two clients, and finds two hundred and thirty-one subscribers." },
+        { "step": 0, "text": "At 0.09, it flags 1,942 and finds 624, accepting more wasted calls to reach far more subscribers.", "say": "At zero point zero nine, it flags nineteen hundred and forty-two, and finds six hundred and twenty-four, accepting more wasted calls to reach far more subscribers." }
+      ]
+    },
+    {
+      "id": "a-settings", "appendix": true,
+      "sentences": [
+        { "step": 0, "text": "These are the tuned settings for each model, chosen by five-fold cross-validation on the training set. No chosen value sits on the edge of its search range." }
+      ]
+    },
+    {
+      "id": "a-ecb", "appendix": true,
+      "sentences": [
+        { "step": 0, "text": "For real context, the European Central Bank reports what Portuguese banks paid on new one-year deposits. In May 2008 it was 4.19%, below the Euribor.", "say": "For real context, the European Central Bank reports what Portuguese banks paid on new one-year deposits. In May two thousand eight it was four point one nine percent, below the Euribor." },
+        { "step": 0, "text": "By November 2010 it was 2.45%, above it. So the value of a subscription moved during the campaign, and one fixed value is a simplification.", "say": "By November twenty ten it was two point four five percent, above it. So the value of a subscription moved during the campaign, and one fixed value is a simplification." }
+      ]
+    },
+    {
+      "id": "a-questions", "appendix": true,
+      "sentences": [
+        { "step": 0, "text": "This slide holds short answers to the questions we expect, starting with why we dropped call duration, and why we did not judge the models on accuracy." }
+      ]
+    },
+    {
+      "id": "a-sources", "appendix": true,
+      "sentences": [
+        { "step": 0, "text": "Finally, our sources: the original paper and dataset, the European Central Bank series, and the course labs our code is adapted from." }
+      ]
+    }
+  ]
+}

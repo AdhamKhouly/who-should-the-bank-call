@@ -1,0 +1,82 @@
+{
+  "voice": "af_heart",
+  "speed": 0.822,
+  "transitionSeconds": 2.0,
+  "note": "One entry per slide of the ORIGINAL PowerPoint, in order. Scripts start from the deck's own speaker notes; step = number of clicks already made on that slide (its [click] markers). text = caption, say = pronunciation-friendly version for the speech engine.",
+  "slides": [
+    { "n": 1, "title": "Who should the bank call?", "sentences": [
+      { "step": 0, "text": "A Portuguese bank sold term deposits by phone, one call at a time." },
+      { "step": 0, "text": "Our question is simple: can we tell the bank whom to call, before anyone dials?" } ] },
+    { "n": 2, "title": "The problem", "sentences": [
+      { "step": 0, "text": "About nine in ten of those calls ended in a no." },
+      { "step": 1, "text": "Most of the call centre's time went to people who were never going to subscribe." },
+      { "step": 2, "text": "The person who cares is the campaign manager, who has a limited number of agents and has to decide whom they call." },
+      { "step": 3, "text": "So we predict yes or no before the call, and use the probability to rank the list. This is prediction, not causation." } ] },
+    { "n": 3, "title": "The data", "sentences": [
+      { "step": 0, "text": "Our data is the UCI Bank Marketing set from Moro, Cortez and Rita: about 41,000 calls from one Portuguese bank, between 2008 and 2010. Only 11% ended in a subscription.", "say": "Our data is the U C I Bank Marketing set, from Moro, Cortez and Rita: about forty-one thousand calls from one Portuguese bank, between two thousand eight and twenty ten. Only eleven percent ended in a subscription." },
+      { "step": 0, "text": "For each call we know the client, the current campaign, earlier campaigns, and five economy indicators that are the same for everyone called in a period." },
+      { "step": 1, "text": "Our key cleaning decision was to drop call duration, because you only know it after the call. That would be leakage." } ] },
+    { "n": 4, "title": "A few groups say yes far more often, but they are small", "sentences": [
+      { "step": 0, "text": "Looking only at the training data: clients who subscribed in an earlier campaign say yes 65% of the time, against 11% overall. Mobile beats landline, and repeated calls do worse.", "say": "Looking only at the training data: clients who subscribed in an earlier campaign say yes sixty-five percent of the time, against eleven percent overall. Mobile beats landline, and repeated calls do worse." },
+      { "step": 1, "text": "But these groups are small. Only about 1,100 clients had subscribed before.", "say": "But these groups are small. Only about eleven hundred clients had subscribed before." },
+      { "step": 2, "text": "And age is U-shaped: the youngest and the oldest subscribe most, which a straight line cannot draw by itself. So client features help, but they are not the big story.", "say": "And age is U shaped: the youngest and the oldest subscribe most, which a straight line cannot draw by itself. So client features help, but they are not the big story." } ] },
+    { "n": 5, "title": "The strongest pattern is the calendar, not the client", "sentences": [
+      { "step": 0, "text": "This is the chart that shaped the project. The file is in date order, and for the first 24,000 rows, fewer than 8% of calls succeed.", "say": "This is the chart that shaped the project. The file is in date order, and for the first twenty-four thousand rows, fewer than eight percent of calls succeed." },
+      { "step": 1, "text": "Then the financial crisis hits, and the Euribor interest rate collapses from about 5% to 1%.", "say": "Then the financial crisis hits, and the Euribor interest rate collapses from about five percent to one." },
+      { "step": 2, "text": "And the yes-rate climbs to about half. We cannot say why. But the economy columns will be strong predictors, and that will come back as our biggest challenge.", "say": "And the yes rate climbs to about half. We cannot say why. But the economy columns will be strong predictors, and that will come back as our biggest challenge." } ] },
+    { "n": 6, "title": "One pipeline from raw rows to a call decision", "sentences": [
+      { "step": 0, "text": "We followed the end-to-end workflow from class. We clean with rules that learn nothing from the data, hold out 20%, compare seven models, tune them, and choose a threshold from call costs.", "say": "We followed the end to end workflow from class. We clean with rules that learn nothing from the data, hold out twenty percent, compare seven models, tune them, and choose a threshold from call costs." },
+      { "step": 1, "text": "Everything that learns, the scaling, the encoding, the resampling, lives inside one pipeline. So each cross-validation fold refits its own preprocessing, and nothing leaks. The test set stays closed until step seven." } ] },
+    { "n": 7, "title": "Accuracy would have fooled us", "sentences": [
+      { "step": 0, "text": "Before comparing anything, we had to pick the metric. Predicting no for everyone is already 88.7% accurate, and it finds nobody.", "say": "Before comparing anything, we had to pick the metric. Predicting no for everyone is already eighty-eight point seven percent accurate, and it finds nobody." },
+      { "step": 1, "text": "Default logistic regression only reaches 90%.", "say": "Default logistic regression only reaches ninety." },
+      { "step": 2, "text": "The bank ranks clients and calls from the top, so we judge the ranking, with ROC AUC. The numbers to beat are 0.5 and 0.791.", "say": "The bank ranks clients and calls from the top, so we judge the ranking, with R-O-C, A-U-C. The numbers to beat are zero point five, and zero point seven nine one." } ] },
+    { "n": 8, "title": "Tuning rescued the models that overfit", "sentences": [
+      { "step": 0, "text": "With default settings, the decision tree and k-nearest neighbours overfit badly.", "say": "With default settings, the decision tree and K nearest neighbours overfit badly." },
+      { "step": 1, "text": "After tuning, with a depth limit for the tree and around 600 neighbours for kNN, they catch up, and five very different models land within two AUC points.", "say": "After tuning, with a depth limit for the tree, and around six hundred neighbours for K N N, they catch up, and five very different models land within two A-U-C points." },
+      { "step": 2, "text": "Gradient boosting is highest, at 0.805. But its lead over the random forest is smaller than the fold-to-fold noise.", "say": "Gradient boosting is highest, at zero point eight oh five. But its lead over the random forest is smaller than the fold to fold noise." },
+      { "step": 3, "text": "Naive Bayes, the support vector machines and a voting ensemble did not beat it." } ] },
+    { "n": 9, "title": "Four ideas from class that did not improve the ranking", "sentences": [
+      { "step": 0, "text": "Just as useful is what did not work. Class weights, undersampling and SMOTE all leave the AUC at about 0.79. They trade precision for recall, which is really a threshold decision.", "say": "Just as useful is what did not work. Class weights, undersampling and smote all leave the A-U-C at about zero point seven nine. They trade precision for recall, which is really a threshold decision." },
+      { "step": 1, "text": "Fifteen features do as well as all 62.", "say": "Fifteen features do as well as all sixty-two." },
+      { "step": 2, "text": "Imputing the unknown values hurt kNN, because unknown is informative.", "say": "Imputing the unknown values hurt K N N, because unknown is informative." },
+      { "step": 3, "text": "And the kernel SVM was slower and worse. So we kept the simple pipeline.", "say": "And the kernel S V M was slower and worse. So we kept the simple pipeline." } ] },
+    { "n": 10, "title": "Call when P(yes) is above 0.09, not 0.50", "sentences": [
+      { "step": 0, "text": "A ranking is not a decision, so we need a cut-off. We do not have the bank's figures, so we assume a subscription is worth ten calls." },
+      { "step": 1, "text": "That gives an analytic threshold of 0.10. Tuning it by cross-validation gives 0.09, so the two agree.", "say": "That gives an analytic threshold of zero point one. Tuning it by cross-validation gives zero point zero nine, so the two agree." },
+      { "step": 2, "text": "Profit per client more than doubles against the default threshold of 0.5. And anything from 0.08 to 0.20 is within 5% of the best, so the exact value is not critical.", "say": "Profit per client more than doubles against the default threshold of one half. And anything from zero point zero eight to zero point two is within five percent of the best, so the exact value is not critical." } ] },
+    { "n": 11, "title": "0.802 ROC AUC on the held-out test set", "sentences": [
+      { "step": 0, "text": "This is the first time we read the test set, and only after the model and the threshold were fixed." },
+      { "step": 1, "text": "The test AUC is 0.802. Cross-validation promised 0.805, so it was honest, and the training score of 0.84 says overfitting is mild.", "say": "The test A-U-C is zero point eight oh two. Cross-validation promised zero point eight oh five, so it was honest, and the training score of zero point eight four says overfitting is mild." },
+      { "step": 2, "text": "We also bootstrapped twenty refits. Boosting beats logistic regression every time, but by less than one AUC point. Remember that gap.", "say": "We also bootstrapped twenty refits. Boosting beats logistic regression every time, but by less than one A-U-C point. Remember that gap." } ] },
+    { "n": 12, "title": "A quarter of the calls, two thirds of the subscribers", "sentences": [
+      { "step": 0, "text": "After our proposal, we were asked what this would have meant for the bank. So we replay the test clients as a campaign. The bank called all 8,236 and got 928 subscriptions.", "say": "After our proposal, we were asked what this would have meant for the bank. So we replay the test clients as a campaign. The bank called all eight thousand, two hundred and thirty-six, and got nine hundred and twenty-eight subscriptions." },
+      { "step": 1, "text": "Our model would call 1,942 and keep 624. The hit rate goes from 11% to 32%, and about 440 phone hours are saved.", "say": "Our model would call nineteen hundred and forty-two, and keep six hundred and twenty-four. The hit rate goes from eleven percent to thirty-two, and about four hundred and forty phone hours are saved." },
+      { "step": 2, "text": "The honest cost is 304 missed subscribers.", "say": "The honest cost is three hundred and four missed subscribers." },
+      { "step": 3, "text": "And it is not just from calling fewer people. The same number of random calls finds far fewer." } ] },
+    { "n": 13, "title": "The model matters most when calls are expensive", "sentences": [
+      { "step": 0, "text": "Now we read the ranking directly." },
+      { "step": 1, "text": "The top 10% of scores holds about 45% of all subscribers.", "say": "The top ten percent of scores holds about forty-five percent of all subscribers." },
+      { "step": 2, "text": "But the payoff depends on what a subscription is worth, which we had to assume. If it is worth three to five calls, calling everyone loses money, and the model is the only profitable plan." },
+      { "step": 2, "text": "At ten, the model earns about four times as much. At forty, it tells you to call everyone. So it matters most when calls are expensive." } ] },
+    { "n": 14, "title": "The model learned when to call more than whom to call", "sentences": [
+      { "step": 0, "text": "Now, our biggest challenge. We shuffled each column in the test set and measured how much the AUC drops.", "say": "Now, our biggest challenge. We shuffled each column in the test set and measured how much the A-U-C drops." },
+      { "step": 1, "text": "The green bars are economy and calendar columns. The model mostly reads which period a call was made in. Those values are the same for everyone called that week, so they cannot choose between two clients." },
+      { "step": 2, "text": "Age, job and education add almost nothing. Which made us ask: does this model survive into the future?" } ] },
+    { "n": 15, "title": "Train on the past, score the future: the ranking flips", "sentences": [
+      { "step": 0, "text": "So we split by date instead of at random. Train on the first 80% of calls, and score the last 20%.", "say": "So we split by date instead of at random. Train on the first eighty percent of calls, and score the last twenty." },
+      { "step": 1, "text": "Gradient boosting collapses from 0.805 to 0.63. Logistic regression only drops to 0.75. The winner becomes the loser.", "say": "Gradient boosting collapses from zero point eight oh five to zero point six three. Logistic regression only drops to zero point seven five. The winner becomes the loser." },
+      { "step": 2, "text": "The later period has interest rates lower than anything in training, and trees cannot extrapolate." },
+      { "step": 3, "text": "Dropping the economy columns did not rescue it either. We could measure this problem, but not solve it, and it changes our recommendation." } ] },
+    { "n": 16, "title": "What we would tell the bank", "sentences": [
+      { "step": 0, "text": "So what can the bank put into practice? One: use the score to order the call list." },
+      { "step": 1, "text": "Two: start with logistic regression. This is a judgment from the time test, not from the test set. You give up less than one AUC point for a model that travels better and is easier to explain.", "say": "Two: start with logistic regression. This is a judgment from the time test, not from the test set. You give up less than one A-U-C point, for a model that travels better and is easier to explain." },
+      { "step": 2, "text": "Three: retrain often, and track the hit rate." },
+      { "step": 3, "text": "And our limits: one bank, one crisis, assumed costs, and prediction rather than causation." } ] },
+    { "n": 17, "title": "Call fewer people. Reach most of the yeses.", "sentences": [
+      { "step": 0, "text": "So: call fewer people, reach most of the yeses, and check the calendar before trusting the model." },
+      { "step": 0, "text": "The notebook link is on this slide. Thank you. We are happy to take your questions." } ] },
+    { "n": 18, "title": "Appendix: methods from class", "sentences": [
+      { "step": 0, "text": "This backup slide lists the methods from class that we applied and where, and the ones we left out, with the reason for each." } ] }
+  ]
+}

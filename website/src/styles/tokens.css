@@ -1,0 +1,36 @@
+/* Design tokens. Subject: a Portuguese bank's phone campaign.
+   Cobalt azulejo blue, cool glazed-tile white, telephone-directory yellow.
+   Rule: data always lives on blue plates; yellow always means "said yes". */
+:root {
+  --ink: #0a1a44;        /* deepest cobalt: plates, stage, hero */
+  --ink-2: #10286a;      /* raised surface on ink */
+  --ink-3: #1a3a8f;      /* hairlines / grid on ink */
+  --cobalt: #2a5be0;     /* interactive, links on glaze */
+  --sky: #9db4ee;        /* secondary text and "no" marks on ink */
+  --glaze: #f1f4f6;      /* page ground: cool tile white */
+  --paper: #ffffff;
+  --yellow: #f5c518;     /* subscribed / model / the one accent */
+  --yellow-deep: #a87f00;/* yellow as text on glaze */
+  --coral: #ff7a59;      /* missed subscribers, warnings; used sparingly */
+  --text: #0a1a44;
+  --text-soft: #4b5a80;
+  --on-ink: #f1f4f6;
+  --on-ink-soft: #a9b8e3;
+  --line: rgba(10, 26, 68, 0.14);
+  --line-ink: rgba(157, 180, 238, 0.22);
+
+  --font-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --font-body: 'Sofia Sans Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  /* type scale (1.25 minor third below 24, 1.333 above) */
+  --t-xs: 0.8125rem; --t-sm: 0.9375rem; --t-base: 1.0625rem; --t-md: 1.25rem;
+  --t-lg: 1.625rem; --t-xl: 2.25rem; --t-2xl: 3.25rem; --t-3xl: 4.75rem; --t-4xl: 7rem;
+
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4.5rem; --s-9: 7rem; --s-10: 10rem;
+
+  --r-sm: 3px; --r-md: 6px;   /* tiles are nearly square-cornered */
+  --measure: 62ch;
+  --page: min(1200px, 100vw - 2.5rem);
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+}

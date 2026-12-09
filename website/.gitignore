@@ -1,0 +1,12 @@
+node_modules
+dist
+.vercel
+.DS_Store
+assets-src
+tools/tts/.venv
+tools/tts/models
+tools/tts/work
+*.local
+.env*
+offline-presentation
+BA810_offline_presentation.zip

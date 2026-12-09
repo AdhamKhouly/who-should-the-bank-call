@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b0f1a%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%226%22 fill=%22%231fa971%22/%3E%3C/svg%3E">
+<title>Who should the bank call? · BA810 Team B1-09 presentation</title>
+<!-- Served at /present on the website and from this folder offline: fix relative paths in the first case. -->
+<script>if (/^\/present(\/|$)/.test(location.pathname)) document.write('<base href="/deck/">');</script>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<div id="app" class="app">
+  <div class="main">
+    <div class="stagewrap" id="stagewrap">
+      <div class="stage" id="stage" role="img" aria-roledescription="slide" aria-label="Slide">
+        <img id="imgA" class="layer" alt="" draggable="false">
+        <img id="imgB" class="layer" alt="" draggable="false">
+      </div>
+      <button class="zone zone-prev" id="zonePrev" tabindex="-1" aria-label="Previous slide"></button>
+      <button class="zone zone-next" id="zoneNext" tabindex="-1" aria-label="Next"></button>
+    </div>
+    <div class="caption" id="caption" aria-live="off" hidden><p id="captionText"></p></div>
+    <div class="deckbar" role="progressbar" aria-label="Presentation progress" aria-valuemin="0" aria-valuemax="100"><i id="deckbar"></i></div>
+    <div class="controls" id="controls" role="toolbar" aria-label="Presentation controls">
+      <div class="group">
+        <button id="prev" title="Previous slide (Left arrow)" aria-label="Previous slide"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="count" id="count" aria-live="polite">1 / 18</span>
+        <button id="next" title="Next build or slide (Right arrow)" aria-label="Next build or slide"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="group audio">
+        <button id="play" class="play" title="Play or pause this slide's narration (Space or P)"><svg viewBox="0 0 24 24" class="fill" id="playIcon"><path d="M7 4l13 8-13 8z"/></svg><span id="playLabel">Play narration</span></button>
+        <button id="replay" title="Replay from the start (R)" aria-label="Replay narration"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg></button>
+        <button id="stop" title="Stop narration (S)" aria-label="Stop narration"><svg viewBox="0 0 24 24" class="fill"><path d="M6 6h12v12H6z"/></svg></button>
+        <input id="seek" class="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Narration position">
+        <span class="time" id="time">0:00 / 0:00</span>
+        <label class="vol" title="Volume"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"/></svg><span class="sr">Volume</span><input id="vol" type="range" min="0" max="1" step="0.05" value="1"></label>
+      </div>
+      <div class="group clock" title="Time since you started, and planned narration time left in slides 1 to 17">
+        <span>Elapsed <b id="elapsed">0:00</b></span><span>Left <b id="left">0:00</b></span>
+      </div>
+      <div class="group">
+        <div class="mode" role="group" aria-label="Presentation mode">
+          <button id="modeManual" aria-pressed="true" title="You change slides. Narration plays only when you press Play.">Manual</button>
+          <button id="modeAuto" aria-pressed="false" title="Plays every slide's narration and advances by itself (A)">Automatic</button>
+        </div>
+        <button id="capBtn" aria-pressed="true" title="Captions (C)">Captions</button>
+        <button id="notesBtn" aria-pressed="false" title="Transcript panel (N)">Transcript</button>
+        <button id="gridBtn" title="All slides (O)">Slides</button>
+        <button id="restart" title="Back to slide 1 and reset the timer">Restart</button>
+        <button id="fs" title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button id="hide" title="Hide these controls (H shows them again)">Hide</button>
+        <button id="helpBtn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+        <a id="exit" class="exit" href="/" title="Back to the website">Exit</a>
+      </div>
+    </div>
+  </div>
+  <aside class="notes" id="notes" hidden aria-label="Narration transcript">
+    <h2 id="notesTitle"></h2><p class="meta" id="notesMeta"></p>
+    <ol id="transcript"></ol>
+  </aside>
+  <button class="unhide" id="unhide" hidden>Show controls (H)</button>
+  <div class="toast" id="toast" hidden role="status"></div>
+  <div class="overlay" id="grid" hidden role="dialog" aria-modal="true" aria-label="All slides"><div class="panel"><header><h2>Slides</h2><button id="gridClose">Close (Esc)</button></header><ol id="gridList"></ol></div></div>
+  <div class="overlay" id="help" hidden role="dialog" aria-modal="true" aria-label="Keyboard shortcuts"><div class="panel help"><header><h2>Keyboard shortcuts</h2><button id="helpClose">Close (Esc)</button></header>
+    <dl>
+      <div><dt>Right arrow, Page Down</dt><dd>Next build, then next slide</dd></div>
+      <div><dt>Left arrow, Page Up</dt><dd>Previous slide</dd></div>
+      <div><dt>Space or P</dt><dd>Play or pause this slide's narration</dd></div>
+      <div><dt>R</dt><dd>Replay narration from the start</dd></div>
+      <div><dt>S</dt><dd>Stop narration</dd></div>
+      <div><dt>A</dt><dd>Automatic mode on or off</dd></div>
+      <div><dt>C</dt><dd>Captions on or off</dd></div>
+      <div><dt>N</dt><dd>Transcript panel</dd></div>
+      <div><dt>O</dt><dd>All slides</dd></div>
+      <div><dt>F</dt><dd>Full screen</dd></div>
+      <div><dt>H</dt><dd>Hide or show the controls</dd></div>
+      <div><dt>Home, End</dt><dd>First slide, last slide</dd></div>
+      <div><dt>1 to 9, then Enter</dt><dd>Jump to a slide number</dd></div>
+    </dl>
+    <p>Manual mode is the default: slides stay silent until you press Play, narration never changes the slide, and changing slides stops it. Direct links: add <code>#12</code> to the address.</p></div></div>
+</div>
+<audio id="audio" preload="auto"></audio>
+<script src="manifest.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
